@@ -1,3 +1,4 @@
+/* global process */
 import { GoogleGenerativeAI } from '@google/generative-ai';
 
 export const config = {
@@ -63,8 +64,8 @@ Si NO es factura: {"isValidInvoice":false,"reason":"X"}`;
             } else {
                 throw new Error('No JSON found in response');
             }
-        } catch (parseError) {
-            return new Response(JSON.stringify({ error: 'Failed to parse response', raw: text }), {
+        } catch {
+            return new Response(JSON.stringify({ error: 'Failed to parse response' }), {
                 status: 500,
                 headers: { 'Content-Type': 'application/json' },
             });
